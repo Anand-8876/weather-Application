@@ -9,8 +9,6 @@ import ForecastCard from '../components/ForecastCard';
 import WeatherChart from '../components/WeatherChart';
 import styles from '../styles/Home.module.css';
 
-const API_KEY = '42a2fdaaa9a847f9b7290636252704'; // Your WeatherAPI key
-
 export default function Home() {
   const [city, setCity] = useState('Delhi');
   const [weather, setWeather] = useState(null);
@@ -22,14 +20,9 @@ export default function Home() {
     setLoading(true);
     setError('');
     try {
-      const response = await axios.get(`https://api.weatherapi.com/v1/forecast.json`, {
-        params: {
-          key: API_KEY,
-          q: searchCity,
-          days: 5,
-          aqi: 'no',
-          alerts: 'no',
-        }
+      // Proxied through /api/weather so the WeatherAPI key stays on the server
+      const response = await axios.get('/api/weather', {
+        params: { q: searchCity }
       });
 
       const data = response.data;
